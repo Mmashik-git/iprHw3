@@ -1,13 +1,13 @@
 # Отчет по ДЗ 5
 
-Я нарешал на 10
+Я нарешала на 10
 
 ## 4. Готовый инструмент на localhost
 
 ### initialize
 Команда:
 ```bash
-curl -i -X POST http://127.0.0 \
+curl -i -X POST http://localhost:8000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{
@@ -39,7 +39,7 @@ content-length: 275
 ### notifications/initialized
 Команда:
 ```bash
-curl -i -X POST http://127.0.0 \
+curl -i -X POST http://localhost:8000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "MCP-Protocol-Version: 2025-11-25" \
@@ -61,7 +61,7 @@ content-length: 0
 ### tools/list
 Команда:
 ```bash
-curl -i -X POST http://127.0.0 \
+curl -i -X POST http://localhost:8000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "MCP-Protocol-Version: 2025-11-25" \
@@ -92,7 +92,7 @@ content-length: 334
 ### tools/call
 Команда:
 ```bash
-curl -i -X POST http://127.0.0 \
+curl -i -X POST http://localhost:8000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "MCP-Protocol-Version: 2025-11-25" \
@@ -124,7 +124,7 @@ content-length: 131
 
 **На что я посмотрел в inputSchema, чтобы выбрать аргументы:** В `inputSchema` инструмента `ping` указаны `"type": "object"` и пустой словарь `"properties": {}` (обязательных полей `required` нет), поэтому при вызове в `arguments` я передал пустой объект `{}`.
 
-## 6. Поиск аудитории клуба на localhost
+## 6. Поиск аудитории на localhost
 
 ### Результат тестов
 ```text
@@ -240,7 +240,7 @@ content-length: 175
 {"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}
 ```
 
-## 8. Запуск сервера в Docker
+## 8. Контейнер на ВМ
 
 ### Dockerfile
 ```dockerfile
@@ -329,7 +329,7 @@ content-length: 135
 
 {"jsonrpc":"2.0","id":2,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
 ```
-## 10. Вопрос ассистенту с поддержкой MCP
+## 10. Вопрос ассистенту
 
 * **Клиент:** VS Code (GitHub Copilot Chat, режим Agent)
 * **Подключение MCP-сервера:** локальный HTTP-сервер `http://localhost:8000/mcp` (запущен в Docker-контейнере)
